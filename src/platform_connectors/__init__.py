@@ -1,3 +1,4 @@
+# Copyright 2025 Christophe Le Douarec
 """Platform connectors module for retrieving data from various platforms.
 
 This module provides async client classes to interact with:
@@ -59,7 +60,7 @@ from .gitlabclient import GitlabClient
 from .httpclient import HttpClient
 from .jiraclient import JiraClient
 
-__version__ = "0.1.0"
+__version__: Final[str] = "0.1.0"
 
 __all__: Final[list[str]] = [
     "ConfluenceClient",

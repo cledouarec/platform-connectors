@@ -1,3 +1,4 @@
+# Copyright 2025 Christophe Le Douarec
 """Unit tests for gitlabclient."""
 
 import pytest
