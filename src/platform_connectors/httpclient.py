@@ -1,7 +1,8 @@
+# Copyright 2025 Christophe Le Douarec
 """Client to communicate with Http."""
 
 import logging
-from typing import Any
+from typing import Any, Self
 from urllib.parse import urlparse
 
 from aiohttp import BasicAuth, ClientSession
@@ -24,7 +25,7 @@ class HttpClient:
         http_url: str,
         auth: BasicAuth | None = None,
         headers: dict | None = None,
-    ):
+    ) -> None:
         """Construct the Http client.
 
         Args:
@@ -56,7 +57,7 @@ class HttpClient:
 
         logger.debug("Http client created")
 
-    async def __aenter__(self) -> "HttpClient":
+    async def __aenter__(self) -> Self:
         """Create Http session to send multiple requests.
 
         Returns:
@@ -70,7 +71,7 @@ class HttpClient:
         )
         return self
 
-    async def __aexit__(self, *err):
+    async def __aexit__(self, *err: object) -> None:
         """Close Http session.
 
         Args:
@@ -88,7 +89,8 @@ class HttpClient:
     async def get(
         self,
         suffix_url: str,
-        **kwargs: Any,
+        # The options are forwarded unchanged to aiohttp.
+        **kwargs: Any,  # ruff: ignore[any-type]
     ) -> dict:
         """Send a GET request.
 
@@ -131,7 +133,8 @@ class HttpClient:
     async def post(
         self,
         suffix_url: str,
-        **kwargs: Any,
+        # The options are forwarded unchanged to aiohttp.
+        **kwargs: Any,  # ruff: ignore[any-type]
     ) -> dict:
         """Send a POST request.
 
@@ -172,7 +175,8 @@ class HttpClient:
     async def put(
         self,
         suffix_url: str,
-        **kwargs: Any,
+        # The options are forwarded unchanged to aiohttp.
+        **kwargs: Any,  # ruff: ignore[any-type]
     ) -> dict:
         """Send a PUT request.
 
@@ -208,7 +212,8 @@ class HttpClient:
     async def delete(
         self,
         suffix_url: str,
-        **kwargs: Any,
+        # The options are forwarded unchanged to aiohttp.
+        **kwargs: Any,  # ruff: ignore[any-type]
     ) -> None:
         """Send a DELETE request.
 
