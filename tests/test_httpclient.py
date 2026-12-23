@@ -1,3 +1,4 @@
+# Copyright 2025 Christophe Le Douarec
 """Unit tests for httpclient."""
 
 from collections.abc import AsyncGenerator
