@@ -26,7 +26,10 @@ async def mock_server() -> AsyncGenerator[TestServer, None]:
 
     """
 
-    def handle_get(_request: web.Request) -> web.Response:
+    # aiohttp deprecates the handlers that are not coroutines.
+    async def handle_get(  # ruff: ignore[unused-async]
+        _request: web.Request,
+    ) -> web.Response:
         return web.json_response({"status": "ok", "data": "test"})
 
     async def handle_post(request: web.Request) -> web.Response:
