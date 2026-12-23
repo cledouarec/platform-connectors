@@ -1,3 +1,4 @@
+# Copyright 2025 Christophe Le Douarec
 """Client to communicate with Confluence.
 
 This module provides an async client for interacting with Atlassian Confluence
@@ -46,7 +47,7 @@ Typical usage:
 """
 
 import logging
-from typing import ClassVar
+from typing import ClassVar, Self
 
 import aiofiles
 from aiohttp import BasicAuth, FormData
@@ -57,7 +58,8 @@ from .httpclient import HttpClient
 logger = logging.getLogger(__name__)
 
 
-class ConfluenceClient:
+# The client mirrors the Confluence REST API, one method per endpoint.
+class ConfluenceClient:  # ruff: ignore[too-many-public-methods]
     """Provide an interface to Confluence server."""
 
     #: Prefix to access Confluence API v1
@@ -113,7 +115,7 @@ class ConfluenceClient:
 
         logger.debug("Confluence client created")
 
-    async def __aenter__(self) -> "ConfluenceClient":
+    async def __aenter__(self) -> Self:
         """Create session to send requests.
 
         Returns:
@@ -123,7 +125,7 @@ class ConfluenceClient:
         await self._http_client.__aenter__()
         return self
 
-    async def __aexit__(self, *err) -> None:
+    async def __aexit__(self, *err: object) -> None:
         """Close session."""
         await self._http_client.__aexit__(*err)
 
@@ -338,7 +340,7 @@ class ConfluenceClient:
         """
         logger.debug("Create or update page")
 
-        if representation not in ("storage", "wiki"):
+        if representation not in {"storage", "wiki"}:
             msg = "Representation must be 'storage' or 'wiki'"
             raise ValueError(msg)
 
@@ -353,7 +355,9 @@ class ConfluenceClient:
             },
         }
 
-        try:
+        # Any ValueError of the update, not only the missing page, falls
+        # back to a creation: keep the whole update in the try clause.
+        try:  # ruff: ignore[too-many-statements-in-try-clause]
             page_id = await self.get_page_id_from_title(space_id, title)
             query["id"] = page_id
             version = await self.get_page_version(page_id)
