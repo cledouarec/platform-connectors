@@ -1,3 +1,4 @@
+# Copyright 2025 Christophe Le Douarec
 """Client to communicate with Jira.
 
 This module provides an async client for interacting with Atlassian Jira
@@ -35,7 +36,7 @@ Typical usage:
 import asyncio
 import logging
 import math
-from typing import ClassVar
+from typing import ClassVar, Self
 
 from aiohttp import BasicAuth
 
@@ -93,7 +94,7 @@ class JiraClient:
 
         logger.debug("Jira client created")
 
-    async def __aenter__(self) -> "JiraClient":
+    async def __aenter__(self) -> Self:
         """Create session to send requests.
 
         Returns:
@@ -103,7 +104,7 @@ class JiraClient:
         await self._http_client.__aenter__()
         return self
 
-    async def __aexit__(self, *err) -> None:
+    async def __aexit__(self, *err: object) -> None:
         """Close session."""
         await self._http_client.__aexit__(*err)
 
@@ -127,7 +128,7 @@ class JiraClient:
 
         """
 
-        async def get_next_page(start_at):
+        async def get_next_page(start_at: int) -> list:
             query["startAt"] = start_at
             response_ = await self._http_client.get(
                 suffix_url,
