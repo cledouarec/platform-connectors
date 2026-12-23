@@ -80,14 +80,7 @@ docstring-code-line-length = 79
 [tool.ruff.lint]
 preview = true
 select = ["ALL"]
-ignore = [
-    "ANN",   # flake8-annotations (too noisy)
-    "BLE",   # blind except
-    "FBT",   # boolean traps
-    "CPY",   # copyright headers
-    "PL",    # pylint
-    "TRY",   # tryceratops
-]
+ignore = []
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
