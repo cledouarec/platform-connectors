@@ -1,3 +1,4 @@
+# Copyright 2025 Christophe Le Douarec
 """Client to communicate with GitLab.
 
 This module provides an async client for interacting with GitLab servers
@@ -47,6 +48,7 @@ Typical usage:
 import asyncio
 import logging
 from datetime import datetime
+from typing import Self
 
 from limiter import Limiter
 
@@ -104,7 +106,7 @@ class GitlabClient:
 
         logger.debug("GitLab client created")
 
-    async def __aenter__(self) -> "GitlabClient":
+    async def __aenter__(self) -> Self:
         """Create session to send requests.
 
         Returns:
@@ -114,7 +116,7 @@ class GitlabClient:
         await self._http_client.__aenter__()
         return self
 
-    async def __aexit__(self, *err) -> None:
+    async def __aexit__(self, *err: object) -> None:
         """Close session."""
         await self._http_client.__aexit__(*err)
 
@@ -315,6 +317,9 @@ class GitlabClient:
         self,
         project_id: int | str,
         merge_request_id: int | str,
+        # Keyword-only would break the callers passing it by position.
+        # ruff: ignore[boolean-annotated-positional-parameter]
+        # ruff: ignore[boolean-positional-parameter-default]
         full_info: bool = False,
     ) -> list:
         """Get all pipelines from a merge request.
