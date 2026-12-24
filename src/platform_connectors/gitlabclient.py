@@ -163,8 +163,10 @@ class GitlabClient:
                 List of items from the page.
 
             """
-            query["page"] = page
-            response_ = await self._http_client.get(suffix_url, params=query)
+            response_ = await self._http_client.get(
+                suffix_url,
+                params={**query, "page": page},
+            )
             return response_["content"]
 
         # Request first page to determine total number of pages
