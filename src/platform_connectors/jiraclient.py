@@ -129,11 +129,10 @@ class JiraClient:
         """
 
         async def get_next_page(start_at: int) -> list:
-            query["startAt"] = start_at
             response_ = await self._http_client.get(
                 suffix_url,
                 headers=headers,
-                params=query,
+                params={**query, "startAt": start_at},
             )
             return response_["content"][result_field]
 
