@@ -1,6 +1,6 @@
 [project]
 name = "platform-connectors"
-version = "0.1.0"
+version = "0.1.1"
 description = "Reusable API connectors for Jira, GitLab, and Confluence"
 authors = [
     { name = "Christophe Le Douarec", email = "ledouarec@gmail.com" },

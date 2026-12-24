@@ -60,7 +60,7 @@ from .gitlabclient import GitlabClient
 from .httpclient import HttpClient
 from .jiraclient import JiraClient
 
-__version__: Final[str] = "0.1.0"
+__version__: Final[str] = "0.1.1"
 
 __all__: Final[list[str]] = [
     "ConfluenceClient",
